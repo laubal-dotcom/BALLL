@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Biar responsive di HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iqbal tawakal Portfolio</title>
+
+  <!-- Import font dari Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset default CSS biar rapi */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif; /* font utama */
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a); /* background gradient gelap */
+      color: white;
+      overflow-x: hidden; /* biar tidak scroll ke samping */
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between; /* kiri kanan */
+      padding: 20px 40px;
+      position: fixed; /* navbar tetap di atas */
+      width: 100%;
+      background: rgba(0,0,0,0.5); /* transparan */
+      backdrop-filter: blur(10px); /* efek blur modern */
+      z-index: 100;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover { color: #aaa; } /* efek hover */
+
+    /* SETIAP SECTION */
+    section {
+      padding: 120px 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* HERO (bagian atas) */
+    .hero {
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero p {
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    /* BUTTON */
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05); /* zoom sedikit */
+      opacity: 0.8;
+    }
+
+    /* GRID PROJECT */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* auto responsive */
+      gap: 20px;
+    }
+
+    /* CARD PROJECT */
+    .card {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 20px;
+      transition: 0.3s;
+      overflow: hidden; /* penting biar gambar tidak keluar */
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02); /* efek hover naik */
+    }
+
+    /* GAMBAR DI PROJECT */
+    .card img {
+      width: 100%;
+      height: 180px;        /* semua gambar tinggi sama */
+      object-fit: cover;    /* biar tidak gepeng */
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    /* efek zoom gambar saat hover */
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+
+    /* MODAL BACKGROUND */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+}
+
+/* GAMBAR DI POPUP */
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+}
+
+/* TOMBOL CLOSE */
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- POPUP GAMBAR -->
+  <div id="imageModal" class="modal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="modalImg">
+</div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h2>MyPortfolio</h2>
+    <div>
+      <!-- Link scroll ke section -->
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Hi, Nama Ku Iqbal 👋</h1>
+    <p>Modern Web Developer</p>
+
+    <!-- tombol scroll -->
+    <button class="btn" onclick="scrollToSection('projects')">
+      View Work
+    </button>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="color:#aaa; margin-top:10px;">
+      <h1>M Iqbal Tawakal</h1>
+      Siswa SMK TELEKOMUNIKASI DARUL ULUM. yang lagi mendalami ilmu content creator dan progammer , Kelahiran 2008 . pernah menjuarai lomba Content Creator tingkat kabupaten ( yang di selenggarakan oleh MUI JOMBANG ) , dan menjabat menjadi Wakil Ketua SISWA JOMBANG 2025 - 2026 dengan jumlah anggota 100 lebih dalam bidang Content Creator dan Branding . Hobi boxing sempat mejuarai tingkat kabupaten.
+    </p>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="projects">
+
+      <!-- CARD 1 -->
+      <div class="card">
+        <img src="desain.jpeg" alt="Project 1"> <!-- gambar -->
+        <h3>Project 1</h3>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+        <img src="lomba.jpeg" alt="Project 2">
+        <h3>Project 2</h3>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card">
+        <img src="desain2.jpeg" alt="Project 3">
+        <h3>Project 3</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="color:#aaa;">Let's work together 👇</p>
+    <button class="btn">Email Me</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 iqbal 
+  </footer>
+
+  <script>
+    // FUNCTION: scroll halus ke section
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ANIMASI SCROLL (fade in)
+    const elements = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      elements.forEach(el => {
+        const pos = el.getBoundingClientRect().top;
+
+        if (pos < window.innerHeight - 100) {
+          // muncul
+          el.style.opacity = 1;
+          el.style.transform = 'translateY(0)';
+          el.style.transition = 'all 0.6s ease';
+        } else {
+          // sembunyi
+          el.style.opacity = 0;
+          el.style.transform = 'translateY(40px)';
+        }
+      });
+    });
+
+    // ambil semua gambar di card
+const images = document.querySelectorAll('.card img');
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('modalImg');
+const closeBtn = document.querySelector('.close');
+
+// ketika gambar diklik
+images.forEach(img => {
+  img.addEventListener('click', () => {
+    modal.style.display = 'block';
+    modalImg.src = img.src;
+  });
+});
+
+// tombol close
+closeBtn.onclick = function() {
+  modal.style.display = 'none';
+}
+
+// klik luar = close
+modal.onclick = function(e) {
+  if (e.target === modal) {
+    modal.style.display = 'none';
+  }
+}
+
+  </script>
+
+</body>
+</html>
